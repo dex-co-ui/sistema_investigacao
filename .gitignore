@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Ambiente virtual
+venv/
+.venv/
+
+# VS Code
+.vscode/
+
+# Dados gerados pelo programa (opcional, veja abaixo)
+# evidencias.json
+# suspeitos.json
