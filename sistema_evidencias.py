@@ -1,7 +1,6 @@
 import json
 import os
 
-
 class Suspeito:
 
     def __init__(
@@ -38,7 +37,6 @@ class Suspeito:
             dados.get("alibi_forte", False),
             dados.get("observacoes", "")
         )
-
 
 class Evidencia:
 
@@ -87,7 +85,6 @@ class Evidencia:
             dados.get("suspeitos", [])
         )
 
-
 class SistemaEvidencias:
 
     def __init__(
@@ -104,7 +101,6 @@ class SistemaEvidencias:
 
         self.carregar()
         self.carregar_suspeitos()
-
 
     # ==========================================
     # SALVAR / CARREGAR EVIDÊNCIAS
@@ -133,7 +129,6 @@ class SistemaEvidencias:
                 indent=4
             )
 
-
     def carregar(self):
 
         if not os.path.exists(self.arquivo):
@@ -160,7 +155,6 @@ class SistemaEvidencias:
         except (json.JSONDecodeError, KeyError):
 
             self.evidencias = []
-
 
     # ==========================================
     # SALVAR / CARREGAR SUSPEITOS
@@ -189,7 +183,6 @@ class SistemaEvidencias:
                 indent=4
             )
 
-
     def carregar_suspeitos(self):
 
         if not os.path.exists(self.arquivo_suspeitos):
@@ -216,7 +209,6 @@ class SistemaEvidencias:
         except (json.JSONDecodeError, KeyError):
 
             self.suspeitos = []
-
 
     # ==========================================
     # SUSPEITOS: CADASTRAR
@@ -263,7 +255,6 @@ class SistemaEvidencias:
 
         return novo_suspeito
 
-
     # ==========================================
     # SUSPEITOS: LISTAR / BUSCAR
     # ==========================================
@@ -271,7 +262,6 @@ class SistemaEvidencias:
     def listar_suspeitos(self):
 
         return self.suspeitos.copy()
-
 
     def buscar_suspeito(self, id_suspeito):
 
@@ -286,7 +276,6 @@ class SistemaEvidencias:
                 return suspeito
 
         return None
-
 
     # ==========================================
     # SUSPEITOS: ALTERAR
@@ -324,7 +313,6 @@ class SistemaEvidencias:
 
         return suspeito
 
-
     # ==========================================
     # SUSPEITOS: EXCLUIR
     # ==========================================
@@ -359,7 +347,6 @@ class SistemaEvidencias:
 
         return afetadas
 
-
     # ==========================================
     # AUXILIAR: VALIDA OS IDS DE SUSPEITOS
     # ==========================================
@@ -381,7 +368,6 @@ class SistemaEvidencias:
                 normalizados.append(suspeito.id)
 
         return normalizados
-
 
     # ==========================================
     # EVIDÊNCIAS: CADASTRAR
@@ -449,7 +435,6 @@ class SistemaEvidencias:
 
         return nova_evidencia
 
-
     # ==========================================
     # EVIDÊNCIAS: LISTAR / BUSCAR
     # ==========================================
@@ -457,7 +442,6 @@ class SistemaEvidencias:
     def listar(self):
 
         return self.evidencias.copy()
-
 
     def buscar(self, id_evidencia):
 
@@ -472,7 +456,6 @@ class SistemaEvidencias:
                 return evidencia
 
         return None
-
 
     # ==========================================
     # EVIDÊNCIAS: ALTERAR
@@ -527,7 +510,6 @@ class SistemaEvidencias:
 
         return evidencia
 
-
     # ==========================================
     # EVIDÊNCIAS: EXCLUIR / LIMPAR / QUANTIDADE
     # ==========================================
@@ -552,18 +534,15 @@ class SistemaEvidencias:
 
         return True
 
-
     def limpar(self):
 
         self.evidencias.clear()
 
         self.salvar()
 
-
     def quantidade(self):
 
         return len(self.evidencias)
-
 
     # ==========================================
     # INVESTIGAÇÃO: EVIDÊNCIAS DE UM SUSPEITO
@@ -594,7 +573,6 @@ class SistemaEvidencias:
 
         return resultado
 
-
     # ==========================================
     # INVESTIGAÇÃO: PONTUAÇÃO
     # ==========================================
@@ -624,7 +602,6 @@ class SistemaEvidencias:
                     pendentes += 1
 
         return confirmados, pendentes
-
 
     # ==========================================
     # INVESTIGAÇÃO: RANKING
@@ -659,7 +636,6 @@ class SistemaEvidencias:
         )
 
         return itens
-
 
     # ==========================================
     # INVESTIGAÇÃO: CONCLUSÃO

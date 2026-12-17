@@ -5,18 +5,14 @@ from tkinter import messagebox
 from sistema_evidencias import SistemaEvidencias
 
 sistema = SistemaEvidencias()
-
-
 # ==========================================================
 # FUNÇÃO AUXILIAR
 # ==========================================================
-
 def preencher(entrada, texto):
 
     entrada.delete(0, tk.END)
 
     entrada.insert(0, texto)
-
 
 def criar_tabela(pai, colunas, altura):
 
@@ -66,7 +62,6 @@ def criar_tabela(pai, colunas, altura):
 
     return tabela
 
-
 # ==========================================================
 # JANELA PRINCIPAL
 # ==========================================================
@@ -76,7 +71,6 @@ janela = tk.Tk()
 janela.title("Sistema de Investigação")
 janela.geometry("1150x800")
 janela.resizable(False, False)
-
 
 tk.Label(
     janela,
@@ -90,7 +84,6 @@ tk.Label(
          "Quem tiver mais evidências confirmadas lidera a investigação.",
     font=("Arial", 11)
 ).pack(pady=(0, 10))
-
 
 abas = ttk.Notebook(janela)
 
@@ -109,7 +102,6 @@ abas.add(aba_evidencias, text="  Evidências  ")
 abas.add(aba_suspeitos, text="  Suspeitos  ")
 abas.add(aba_resultado, text="  Resultado da Investigação  ")
 
-
 # ==========================================================
 # ==========================================================
 #  ABA 1 - EVIDÊNCIAS
@@ -125,7 +117,6 @@ frame_formulario = tk.LabelFrame(
 
 frame_formulario.pack(padx=20, pady=5, fill="x")
 
-
 # ID
 tk.Label(frame_formulario, text="ID:").grid(
     row=0, column=0, padx=5, pady=5, sticky="w"
@@ -134,7 +125,6 @@ tk.Label(frame_formulario, text="ID:").grid(
 entrada_id = tk.Entry(frame_formulario, width=15)
 
 entrada_id.grid(row=0, column=1, padx=5, pady=5, sticky="w")
-
 
 # NOME
 tk.Label(frame_formulario, text="Nome:").grid(
@@ -145,7 +135,6 @@ entrada_nome = tk.Entry(frame_formulario, width=40)
 
 entrada_nome.grid(row=0, column=3, padx=5, pady=5, sticky="w")
 
-
 # PÁGINA
 tk.Label(frame_formulario, text="Página:").grid(
     row=0, column=4, padx=5, pady=5, sticky="w"
@@ -154,7 +143,6 @@ tk.Label(frame_formulario, text="Página:").grid(
 entrada_pagina = tk.Entry(frame_formulario, width=10)
 
 entrada_pagina.grid(row=0, column=5, padx=5, pady=5, sticky="w")
-
 
 # DESCRIÇÃO
 tk.Label(frame_formulario, text="Descrição:").grid(
@@ -167,7 +155,6 @@ entrada_descricao.grid(
     row=1, column=1, columnspan=5, padx=5, pady=5, sticky="w"
 )
 
-
 # OBSERVAÇÕES
 tk.Label(frame_formulario, text="Observações:").grid(
     row=2, column=0, padx=5, pady=5, sticky="nw"
@@ -178,7 +165,6 @@ entrada_observacoes = tk.Entry(frame_formulario, width=80)
 entrada_observacoes.grid(
     row=2, column=1, columnspan=5, padx=5, pady=5, sticky="w"
 )
-
 
 # SUSPEITOS ENVOLVIDOS
 tk.Label(frame_formulario, text="Suspeitos\nenvolvidos:").grid(
@@ -204,7 +190,6 @@ tk.Label(
     fg="gray30"
 ).grid(row=3, column=4, columnspan=2, padx=5, pady=5, sticky="w")
 
-
 # CONFIRMADA
 confirmada = tk.BooleanVar(value=False)
 
@@ -216,11 +201,9 @@ tk.Checkbutton(
     row=4, column=1, columnspan=3, padx=5, pady=5, sticky="w"
 )
 
-
 frame_botoes = tk.Frame(aba_evidencias)
 
 frame_botoes.pack(pady=10)
-
 
 # ----------------------------------------------------------
 # LISTA DE SUSPEITOS (dentro do formulário de evidência)
@@ -228,14 +211,12 @@ frame_botoes.pack(pady=10)
 
 ids_lista_suspeitos = []
 
-
 def suspeitos_selecionados():
 
     return [
         ids_lista_suspeitos[posicao]
         for posicao in lista_suspeitos.curselection()
     ]
-
 
 def marcar_suspeitos(ids):
 
@@ -248,7 +229,6 @@ def marcar_suspeitos(ids):
         if id_suspeito.lower() in ids_minusculos:
 
             lista_suspeitos.selection_set(posicao)
-
 
 def atualizar_lista_suspeitos():
 
@@ -271,7 +251,6 @@ def atualizar_lista_suspeitos():
 
     marcar_suspeitos(marcados)
 
-
 def texto_suspeitos(evidencia):
 
     nomes = []
@@ -285,7 +264,6 @@ def texto_suspeitos(evidencia):
         )
 
     return ", ".join(nomes)
-
 
 # ----------------------------------------------------------
 # FORMULÁRIO DE EVIDÊNCIA
@@ -305,7 +283,6 @@ def limpar_campos():
 
     tabela.selection_remove(tabela.selection())
 
-
 def preencher_formulario(evidencia):
 
     preencher(entrada_id, evidencia.id)
@@ -317,7 +294,6 @@ def preencher_formulario(evidencia):
     confirmada.set(evidencia.confirmada)
 
     marcar_suspeitos(evidencia.suspeitos)
-
 
 def atualizar_tabela():
 
@@ -344,7 +320,6 @@ def atualizar_tabela():
                 evidencia.observacoes
             )
         )
-
 
 # ----------------------------------------------------------
 # AÇÕES DA EVIDÊNCIA
@@ -377,7 +352,6 @@ def cadastrar():
 
         messagebox.showerror("Erro", str(erro))
 
-
 def buscar():
 
     id_evidencia = entrada_id.get().strip()
@@ -403,7 +377,6 @@ def buscar():
         return
 
     preencher_formulario(evidencia)
-
 
 def alterar():
 
@@ -442,7 +415,6 @@ def alterar():
     except ValueError as erro:
 
         messagebox.showerror("Erro", str(erro))
-
 
 def excluir():
 
@@ -496,7 +468,6 @@ def excluir():
 
         messagebox.showerror("Erro", str(erro))
 
-
 def selecionar_evidencia(event=None):
 
     selecionado = tabela.selection()
@@ -510,7 +481,6 @@ def selecionar_evidencia(event=None):
     if evidencia is not None:
 
         preencher_formulario(evidencia)
-
 
 # ----------------------------------------------------------
 # BOTÕES
@@ -532,7 +502,6 @@ for coluna, (texto, comando) in enumerate(botoes_evidencia):
         width=15,
         command=comando
     ).grid(row=0, column=coluna, padx=5)
-
 
 # ----------------------------------------------------------
 # TABELA DE EVIDÊNCIAS
@@ -563,7 +532,6 @@ tabela = criar_tabela(
 
 tabela.bind("<<TreeviewSelect>>", selecionar_evidencia)
 
-
 # ==========================================================
 # ==========================================================
 #  ABA 2 - SUSPEITOS
@@ -579,7 +547,6 @@ frame_form_suspeito = tk.LabelFrame(
 
 frame_form_suspeito.pack(padx=20, pady=5, fill="x")
 
-
 # ID
 tk.Label(frame_form_suspeito, text="ID:").grid(
     row=0, column=0, padx=5, pady=5, sticky="w"
@@ -589,7 +556,6 @@ entrada_susp_id = tk.Entry(frame_form_suspeito, width=15)
 
 entrada_susp_id.grid(row=0, column=1, padx=5, pady=5, sticky="w")
 
-
 # NOME
 tk.Label(frame_form_suspeito, text="Nome:").grid(
     row=0, column=2, padx=5, pady=5, sticky="w"
@@ -598,7 +564,6 @@ tk.Label(frame_form_suspeito, text="Nome:").grid(
 entrada_susp_nome = tk.Entry(frame_form_suspeito, width=50)
 
 entrada_susp_nome.grid(row=0, column=3, padx=5, pady=5, sticky="w")
-
 
 # DESCRIÇÃO
 tk.Label(frame_form_suspeito, text="Descrição:").grid(
@@ -611,7 +576,6 @@ entrada_susp_descricao.grid(
     row=1, column=1, columnspan=3, padx=5, pady=5, sticky="w"
 )
 
-
 # OBSERVAÇÕES
 tk.Label(frame_form_suspeito, text="Observações:").grid(
     row=2, column=0, padx=5, pady=5, sticky="nw"
@@ -623,7 +587,6 @@ entrada_susp_observacoes.grid(
     row=2, column=1, columnspan=3, padx=5, pady=5, sticky="w"
 )
 
-
 # ÁLIBI FORTE
 alibi_forte = tk.BooleanVar(value=False)
 
@@ -633,11 +596,9 @@ tk.Checkbutton(
     variable=alibi_forte
 ).grid(row=3, column=1, columnspan=3, padx=5, pady=5, sticky="w")
 
-
 frame_botoes_suspeito = tk.Frame(aba_suspeitos)
 
 frame_botoes_suspeito.pack(pady=10)
-
 
 def limpar_campos_suspeito():
 
@@ -651,7 +612,6 @@ def limpar_campos_suspeito():
     tabela_suspeitos.selection_remove(
         tabela_suspeitos.selection()
     )
-
 
 def atualizar_tabela_suspeitos():
 
@@ -678,7 +638,6 @@ def atualizar_tabela_suspeitos():
             )
         )
 
-
 def cadastrar_suspeito():
 
     try:
@@ -703,7 +662,6 @@ def cadastrar_suspeito():
     except ValueError as erro:
 
         messagebox.showerror("Erro", str(erro))
-
 
 def alterar_suspeito():
 
@@ -740,7 +698,6 @@ def alterar_suspeito():
     except ValueError as erro:
 
         messagebox.showerror("Erro", str(erro))
-
 
 def excluir_suspeito():
 
@@ -804,7 +761,6 @@ def excluir_suspeito():
 
         messagebox.showerror("Erro", str(erro))
 
-
 def selecionar_suspeito(event=None):
 
     selecionado = tabela_suspeitos.selection()
@@ -826,7 +782,6 @@ def selecionar_suspeito(event=None):
 
     alibi_forte.set(suspeito.alibi_forte)
 
-
 botoes_suspeito = [
     ("Cadastrar", cadastrar_suspeito),
     ("Alterar", alterar_suspeito),
@@ -842,7 +797,6 @@ for coluna, (texto, comando) in enumerate(botoes_suspeito):
         width=15,
         command=comando
     ).grid(row=0, column=coluna, padx=5)
-
 
 frame_tabela_suspeitos = tk.LabelFrame(
     aba_suspeitos,
@@ -869,7 +823,6 @@ tabela_suspeitos = criar_tabela(
 
 tabela_suspeitos.bind("<<TreeviewSelect>>", selecionar_suspeito)
 
-
 # ==========================================================
 # ==========================================================
 #  ABA 3 - RESULTADO DA INVESTIGAÇÃO
@@ -894,7 +847,6 @@ tk.Label(
     fg="gray30"
 ).pack(pady=(0, 10))
 
-
 frame_ranking = tk.LabelFrame(
     aba_resultado,
     text="Ranking de suspeitos",
@@ -916,7 +868,6 @@ tabela_ranking = criar_tabela(
     altura=7
 )
 
-
 frame_detalhes = tk.LabelFrame(
     aba_resultado,
     text="Evidências ligadas ao suspeito selecionado",
@@ -934,7 +885,6 @@ caixa_detalhes = tk.Text(
 )
 
 caixa_detalhes.pack(fill="both", expand=True)
-
 
 def mostrar_detalhes_suspeito(event=None):
 
@@ -996,7 +946,6 @@ def mostrar_detalhes_suspeito(event=None):
         )
 
     caixa_detalhes.config(state="disabled")
-
 
 def atualizar_resultado():
 
@@ -1083,9 +1032,7 @@ def atualizar_resultado():
 
     mostrar_detalhes_suspeito()
 
-
 tabela_ranking.bind("<<TreeviewSelect>>", mostrar_detalhes_suspeito)
-
 
 # ==========================================================
 # ATUALIZAR TUDO
@@ -1101,9 +1048,7 @@ def atualizar_tudo(event=None):
 
     atualizar_resultado()
 
-
 abas.bind("<<NotebookTabChanged>>", atualizar_tudo)
-
 
 # ==========================================================
 # INICIAR PROGRAMA
