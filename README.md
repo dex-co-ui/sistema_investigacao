@@ -9,7 +9,7 @@
 ![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)
 ![Interface](https://img.shields.io/badge/Interface-Tkinter-8B1E3F)
 ![Dados](https://img.shields.io/badge/Dados-JSON-2E7D32)
-![Status](https://img.shields.io/badge/Status-em%20desenvolvimento-F9A825)
+![Status](https://img.shields.io/badge/Status-conclu%C3%ADdo-2E7D32)
 
 </div>
 
